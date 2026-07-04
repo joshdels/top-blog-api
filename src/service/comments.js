@@ -1,6 +1,6 @@
 const { prisma } = require("../../lib/prisma");
 
-async function createComment(userId, content) {
+export async function createComment(userId, content) {
   return await prisma.comment({
     data: {
       userId,
@@ -9,7 +9,7 @@ async function createComment(userId, content) {
   });
 }
 
-async function getComments(postId) {
+export async function getComments(postId) {
   return await prisma.findMany({
     where: {
       postId,
@@ -17,7 +17,7 @@ async function getComments(postId) {
   });
 }
 
-async function deleteComments(postId) {
+export async function deleteComments(postId) {
   return await prisma.delete({
     where: {
       postId,
@@ -25,7 +25,7 @@ async function deleteComments(postId) {
   });
 }
 
-async function editComments(postId, content) {
+export async function editComments(postId, content) {
   return await prisma.update({
     where: {
       postId,
