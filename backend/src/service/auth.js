@@ -1,4 +1,4 @@
-const { prisma } = require("../../lib/prisma");
+import { prisma } from "../../lib/prisma.js";
 
 export async function createUser(email, name, role, password) {
   return await prisma.user.create({

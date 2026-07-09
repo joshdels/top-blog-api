@@ -25,14 +25,13 @@ app.post("/api/posts", verifyToken, (req, res) => {
 });
 
 app.post("/api/login", (req, res) => {
-  // Mock user
   const user = {
     id: 1,
     username: "joshua",
     email: "joshua@email.com",
   };
 
-  jwt.sign({ user: user }, "secretkey", (err, token) => {
+  jwt.sign({ user: user }, "secretKey", (err, token) => {
     res.json({
       token: token,
     });

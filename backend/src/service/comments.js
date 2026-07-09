@@ -1,4 +1,4 @@
-const { prisma } = require("../../lib/prisma");
+import { prisma } from "../../lib/prisma.js";
 
 export async function createComment(userId, content) {
   return await prisma.comment({
